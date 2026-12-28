@@ -28,32 +28,9 @@
 </head>
 <body class="bg-cream text-stone-800 min-h-screen flex flex-col font-sans">
 
-    <!-- Header / Navbar -->
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <img src="https://github.com/user-attachments/assets/637742dc-b7fa-494c-9a90-924e963304b6" alt="PamGen App Icon" class="w-10 h-10 rounded-xl object-cover shadow-md">
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-stone-900" style="font-family: 'Times New Roman', Times, serif;">PamGen Photo App</h1>
-                </div>
-            </div>
-        </div>
-    </header>
 
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-10">
-
-        <!-- Centered Hero Upload Button -->
-        <div class="flex flex-col items-center justify-center text-center space-y-4 py-6">
-            <div class="relative inline-block">
-                <input type="file" id="file-input" multiple accept="image/*,video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="handleFileSelect(event)">
-                <button class="text-stone-900 text-sm sm:text-base font-medium px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center space-x-3" style="background-color: #c9a0dc;">
-                    <i class="fa-solid fa-arrow-up-from-bracket text-lg"></i>
-                    <span>Upload Photos and Videos</span>
-                </button>
-            </div>
-            <p class="text-xs text-stone-400">Share your favorite moments from the event instantly</p>
-        </div>
 
         <!-- Upload Queue / Progress -->
         <div id="upload-queue" class="max-w-2xl mx-auto space-y-3 hidden">
@@ -88,7 +65,7 @@
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
                 <h3 class="text-base font-medium text-stone-700">No media found in bucket</h3>
-                <p class="text-xs text-stone-400 mt-1">Upload files using the button above to see them appear here instantly.</p>
+                <p class="text-xs text-stone-400 mt-1">Photos and videos from the event will appear here.</p>
             </div>
 
             <!-- Loading State -->

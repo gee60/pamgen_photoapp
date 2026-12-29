@@ -452,10 +452,10 @@
             filtered.forEach(item => {
                 const isVideo = item.type === 'video';
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition group flex flex-col';
+                card.className = 'bg-white overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition group flex flex-col';
 
                 card.innerHTML = `
-                    <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer" onclick="openPreview('${item.url}', '${item.name}', '${item.type}')">
+                    <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer" onclick="openPreview('${item.url}', '${item.type}')">
                         ${isVideo ? `
                             <video src="${item.url}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" muted preload="metadata"></video>
                             <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
@@ -464,17 +464,11 @@
                                 </div>
                             </div>
                         ` : `
-                            <img src="${item.url}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                            <img src="${item.url}" alt="Event photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
                         `}
                         <span class="absolute top-2 left-2 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-[10px] font-medium text-white uppercase tracking-wider">
                             ${item.type}
                         </span>
-                    </div>
-                    <div class="p-3 flex items-center justify-between bg-white border-t border-stone-100">
-                        <span class="text-xs font-medium text-stone-700 truncate max-w-[180px]" title="${item.name}">${item.name}</span>
-                        <button onclick="openPreview('${item.url}', '${item.name}', '${item.type}')" class="text-stone-400 hover:text-burgundy transition p-1">
-                            <i class="fa-solid fa-expand text-xs"></i>
-                        </button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -495,17 +489,14 @@
         }
 
         // Preview Modal Controls
-        function openPreview(url, name, type) {
+        function openPreview(url, type) {
             const modal = document.getElementById('preview-modal');
             const modalBody = document.getElementById('modal-body');
-            const modalTitle = document.getElementById('modal-title');
-
-            modalTitle.textContent = name;
 
             if (type === 'video') {
-                modalBody.innerHTML = `<video src="${url}" controls autoplay class="max-h-[65vh] rounded-lg"></video>`;
+                modalBody.innerHTML = `<video src="${url}" controls autoplay class="max-h-[65vh]"></video>`;
             } else {
-                modalBody.innerHTML = `<img src="${url}" alt="${name}" class="max-h-[65vh] object-contain rounded-lg">`;
+                modalBody.innerHTML = `<img src="${url}" alt="Event photo" class="max-h-[65vh] object-contain">`;
             }
 
             modal.classList.remove('hidden');

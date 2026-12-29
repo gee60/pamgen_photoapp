@@ -42,7 +42,7 @@
         <section class="space-y-3 sm:space-y-6">
             <div class="flex items-center justify-between gap-4 border-b border-stone-200 px-3 sm:px-0 pb-3 sm:pb-4">
                 <div>
-                    <h2 class="text-xl font-bold text-stone-900"></h2>
+                    <h2 class="text-xl font-bold text-stone-900">Gallery</h2>
                 </div>
                 <!-- Filters -->
                 <div class="flex items-center space-x-2">
@@ -94,7 +94,11 @@
             <div id="modal-body" class="bg-stone-950 flex-1 min-h-0 flex items-center justify-center sm:max-h-[70vh] overflow-hidden sm:p-2">
                 <!-- Preview element -->
             </div>
-            <div class="p-4 bg-white border-t border-stone-200 flex items-center justify-end">
+            <div class="p-4 bg-white border-t border-stone-200 flex items-center justify-end gap-2">
+                <button id="modal-download" onclick="downloadItem(previewItem, this)" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download</span>
+                </button>
                 <button onclick="closePreviewDirect()" class="px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium transition">
                     Close
                 </button>
@@ -455,7 +459,7 @@
                 card.className = 'bg-white overflow-hidden sm:border border-stone-200 sm:shadow-sm hover:shadow-md transition group flex flex-col';
 
                 card.innerHTML = `
-                    <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer" onclick="openPreview('${item.url}', '${item.type}')">
+                    <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer">
                         ${isVideo ? `
                             <video src="${item.url}#t=0.001" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" muted playsinline preload="metadata"></video>
                             <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
@@ -469,15 +473,9 @@
                         <span class="hidden sm:inline absolute top-2 left-2 px-2 py-1 rounded bg-black/60 backdrop-blur-md text-[10px] font-medium text-white uppercase tracking-wider">
                             ${item.type}
                         </span>
-                        <button type="button" class="download-btn absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs sm:text-sm flex items-center justify-center transition" aria-label="Download ${isVideo ? 'video' : 'photo'}" title="Download">
-                            <i class="fa-solid fa-download"></i>
-                        </button>
                     </div>
                 `;
-                card.querySelector('.download-btn').addEventListener('click', (e) => {
-                    e.stopPropagation(); // don't open the preview as well
-                    downloadItem(item, e.currentTarget);
-                });
+                card.firstElementChild.addEventListener('click', () => openPreview(item));
                 grid.appendChild(card);
             });
         }
@@ -522,7 +520,11 @@
         }
 
         // Preview Modal Controls
-        function openPreview(url, type) {
+        let previewItem = null;
+
+        function openPreview(item) {
+            previewItem = item;
+            const { url, type } = item;
             const modal = document.getElementById('preview-modal');
             const modalBody = document.getElementById('modal-body');
 
